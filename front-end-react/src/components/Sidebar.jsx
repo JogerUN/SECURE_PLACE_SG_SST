@@ -48,8 +48,8 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
     currentRole === 'admin'
       ? NAV_ADMIN
       : currentRole === 'copasst'
-      ? NAV_COPASST
-      : NAV_EMPLOYEE;
+        ? NAV_COPASST
+        : NAV_EMPLOYEE;
 
   const handleNav = (id) => {
     navigateToView(id);
@@ -71,9 +71,8 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
         id="main-sidebar"
         aria-label="Navegación principal"
         style={{ backgroundColor: '#fbf5e5' }}
-        className={`fixed inset-y-0 left-0 lg:static z-40 text-slate-800 border-r border-slate-200 flex flex-col flex-shrink-0 transition-all duration-300 overflow-hidden ${
-          expanded ? 'w-64' : 'w-20'
-        } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+        className={`fixed inset-y-0 left-0 lg:static z-40 text-slate-800 border-r border-slate-200 flex flex-col flex-shrink-0 transition-all duration-300 overflow-hidden ${expanded ? 'w-64' : 'w-20'
+          } ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* Header & Logo */}
         <div className="p-4 border-b border-slate-200/70 flex flex-col gap-2 relative">
@@ -134,13 +133,11 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
                 title={item.label}
                 aria-label={item.label}
                 aria-current={isActive ? 'page' : 'false'}
-                className={`nav-item w-full flex items-center ${
-                  expanded ? 'justify-start gap-3' : 'justify-center'
-                } px-3 py-2.5 rounded-xl text-xs transition-colors cursor-pointer ${
-                  isActive
+                className={`nav-item w-full flex items-center ${expanded ? 'justify-start gap-3' : 'justify-center'
+                  } px-3 py-2.5 rounded-xl text-xs transition-colors cursor-pointer ${isActive
                     ? 'bg-brand-700 text-white font-bold shadow-xs'
                     : 'text-slate-800 hover:bg-slate-200/80 hover:text-slate-950 font-semibold'
-                }`}
+                  }`}
               >
                 <Icon className="w-5 h-5 flex-shrink-0" aria-hidden="true" />
                 {expanded && <span className="sidebar-label truncate">{item.label}</span>}
@@ -148,26 +145,6 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
             );
           })}
         </nav>
-
-        {/* Compliance Footer */}
-        {expanded && (
-          <div
-            id="sidebar-footer"
-            className="p-4 border-t border-slate-200/80 bg-black/5 transition-all duration-300"
-          >
-            <div className="flex items-center justify-between text-xs mb-1.5">
-              <span className="font-bold text-slate-900">Cumplimiento Legal</span>
-              <span className="font-bold text-brand-800">94.2%</span>
-            </div>
-            <div className="w-full bg-slate-300/80 rounded-full h-1.5 overflow-hidden">
-              <div className="bg-brand-700 h-1.5 rounded-full" style={{ width: '94.2%' }} />
-            </div>
-            <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-slate-900">
-              <span>Estándares mínimos</span>
-              <span className="text-emerald-700 font-bold">Conforme</span>
-            </div>
-          </div>
-        )}
       </aside>
     </>
   );
