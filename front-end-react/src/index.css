@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom scrollbars for high density dashboard panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Material Design 3 Elevation & Surface Tokens */
+.m3-surface {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.m3-surface:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+.m3-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  background: #FFFFFF;
+}
+
+/* Typewriter Caret Animation */
+.typewriter-caret {
+  display: inline-block;
+  width: 3px;
+  height: 1.15em;
+  background-color: #0F766E;
+  margin-left: 4px;
+  vertical-align: -0.15em;
+  animation: blinkCaret 0.8s infinite;
+}
+
+@keyframes blinkCaret {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Subtle Watermark background */
+.bg-subtle-watermark {
+  background-image: url('/logo_secure_place.svg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: 550px auto;
+}
+
+/* Interactive accessible outline focus */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #0F766E;
+  outline-offset: 2px;
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
+}
+
+/* =========================================================================
+ * WCAG 2.2 NIVEL AA & NTC 5854 - ESTILOS DE ACCESIBILIDAD
+ * ========================================================================= */
+html.a11y-focus-visible *:focus,
+html.a11y-focus-visible *:focus-visible {
+  outline: 3.5px solid #2563EB !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.45) !important;
+}
+
+html.a11y-grayscale {
+  filter: grayscale(100%) !important;
+}
+
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+html.a11y-dyslexic-font,
+html.a11y-dyslexic-font body,
+html.a11y-dyslexic-font * {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  letter-spacing: 0.035em !important;
+  line-height: 1.65 !important;
+}
+
+/* MODO ALTO CONTRASTE OSCURO (WCAG AAA - Ratio > 7:1) */
+html.a11y-contrast-dark,
+html.a11y-contrast-dark body,
+html.a11y-contrast-dark #main-sidebar,
+html.a11y-contrast-dark #main-content-viewport,
+html.a11y-contrast-dark header[data-purpose="topbar-header"] {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+html.a11y-contrast-dark #main-sidebar {
+  border-right: 2px solid #FFFF00 !important;
+}
+
+html.a11y-contrast-dark header[data-purpose="topbar-header"] {
+  border-bottom: 2px solid #FFFF00 !important;
+}
+
+html.a11y-contrast-dark #sidebar-header-controls,
+html.a11y-contrast-dark #sidebar-footer {
+  border-color: #FFFF00 !important;
+}
+
+html.a11y-contrast-dark #sidebar-logo-wrapper img {
+  filter: brightness(0) invert(1) drop-shadow(0 0 4px #FFFF00) !important;
+  mix-blend-mode: normal !important;
+}
+
+html.a11y-contrast-dark .m3-surface,
+html.a11y-contrast-dark .m3-card,
+html.a11y-contrast-dark .bg-white,
+html.a11y-contrast-dark .bg-slate-50,
+html.a11y-contrast-dark .bg-slate-100,
+html.a11y-contrast-dark .bg-slate-200,
+html.a11y-contrast-dark .bg-amber-50,
+html.a11y-contrast-dark .bg-emerald-50,
+html.a11y-contrast-dark .bg-teal-50,
+html.a11y-contrast-dark .bg-rose-50,
+html.a11y-contrast-dark .bg-blue-50 {
+  background-color: #0c0c0c !important;
+  border: 1.5px solid #FFFF00 !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+html.a11y-contrast-dark h1,
+html.a11y-contrast-dark h2,
+html.a11y-contrast-dark h3,
+html.a11y-contrast-dark h4,
+html.a11y-contrast-dark h5,
+html.a11y-contrast-dark h6,
+html.a11y-contrast-dark .text-slate-950,
+html.a11y-contrast-dark .text-slate-900,
+html.a11y-contrast-dark .text-slate-800,
+html.a11y-contrast-dark .text-brand-900,
+html.a11y-contrast-dark .text-brand-800 {
+  color: #FFFF00 !important;
+}
+
+html.a11y-contrast-dark p,
+html.a11y-contrast-dark span,
+html.a11y-contrast-dark .text-slate-700,
+html.a11y-contrast-dark .text-slate-600,
+html.a11y-contrast-dark .text-slate-500,
+html.a11y-contrast-dark .text-slate-400 {
+  color: #FFFFFF !important;
+}
+
+html.a11y-contrast-dark a,
+html.a11y-contrast-dark .text-brand-700,
+html.a11y-contrast-dark .text-brand-600 {
+  color: #00FFFF !important;
+  text-decoration: underline !important;
+}
+
+html.a11y-contrast-dark .bg-brand-600,
+html.a11y-contrast-dark .bg-brand-700,
+html.a11y-contrast-dark .bg-brand-800,
+html.a11y-contrast-dark .bg-brand-900 {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+html.a11y-contrast-dark input,
+html.a11y-contrast-dark select,
+html.a11y-contrast-dark textarea {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #FFFF00 !important;
+}
+
+html.a11y-contrast-dark .badge-status,
+html.a11y-contrast-dark span.rounded-full {
+  background-color: #000000 !important;
+  border: 1.5px solid #FFFF00 !important;
+  color: #FFFF00 !important;
+}
+
+html.a11y-contrast-dark .nav-item {
+  color: #FFFFFF !important;
+  border: 1px solid transparent !important;
+}
+html.a11y-contrast-dark .nav-item[aria-current="page"] {
+  background-color: #FFFF00 !important;
+  color: #000000 !important;
+  border: 2px solid #FFFFFF !important;
+  font-weight: bold !important;
+}
+html.a11y-contrast-dark .nav-item[aria-current="page"] * {
+  color: #000000 !important;
+}
+
+html.a11y-contrast-dark [role="dialog"] > div {
+  background-color: #000000 !important;
+  border: 2px solid #FFFF00 !important;
+  color: #FFFFFF !important;
+}
+
+/* MODO ALTO CONTRASTE CLARO */
+html.a11y-contrast-light,
+html.a11y-contrast-light body,
+html.a11y-contrast-light #main-sidebar,
+html.a11y-contrast-light #main-content-viewport,
+html.a11y-contrast-light header[data-purpose="topbar-header"],
+html.a11y-contrast-light .m3-surface,
+html.a11y-contrast-light .m3-card,
+html.a11y-contrast-light .bg-white,
+html.a11y-contrast-light .bg-slate-50,
+html.a11y-contrast-light .bg-slate-100 {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #000000 !important;
+}
+
+html.a11y-contrast-light * {
+  color: #000000 !important;
+}
+
+html.a11y-contrast-light .bg-brand-600,
+html.a11y-contrast-light .bg-brand-700,
+html.a11y-contrast-light .bg-brand-800 {
+  background-color: #000000 !important;
+  color: #FFFFFF !important;
+}
+html.a11y-contrast-light .bg-brand-600 *,
+html.a11y-contrast-light .bg-brand-700 *,
+html.a11y-contrast-light .bg-brand-800 * {
+  color: #FFFFFF !important;
+}
+
+html.a11y-contrast-light input,
+html.a11y-contrast-light select,
+html.a11y-contrast-light textarea {
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+}
