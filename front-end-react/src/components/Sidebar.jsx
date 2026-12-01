@@ -109,7 +109,7 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
               className="flex items-center justify-center w-full px-2 py-1 transition-all duration-300"
             >
               <img
-                src="/logo_secure_place.svg"
+                src="/logo_secure_place_relleno.svg"
                 alt="Secure Place Logo"
                 className="h-24 w-auto max-w-full object-contain mix-blend-multiply transition-all duration-300"
               />
