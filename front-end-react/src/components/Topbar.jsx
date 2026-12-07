@@ -53,7 +53,7 @@ export default function Topbar({ onOpenMobileMenu }) {
           >
             {currentUser.greeting}
           </h1>
-          <p id="user-role-label" className="text-[11px] sm:text-xs text-slate-600 font-medium truncate">
+          <p id="user-role-label" className="text-xs text-slate-600 font-medium truncate">
             {currentUser.roleLabel}
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function Topbar({ onOpenMobileMenu }) {
                 <button
                   type="button"
                   onClick={() => setNotifOpen(false)}
-                  className="text-[11px] text-brand-800 font-bold sm:hidden"
+                  className="text-xs text-brand-800 font-bold sm:hidden"
                 >
                   Cerrar
                 </button>
@@ -144,7 +144,7 @@ export default function Topbar({ onOpenMobileMenu }) {
                       Nuevo autorreporte radicado #AR-104
                     </p>
                   </div>
-                  <p className="text-[11px] text-slate-600 pl-4 mt-0.5">
+                  <p className="text-xs text-slate-600 pl-4 mt-0.5">
                     Reporte de condición insegura en Bodega Central.
                   </p>
                 </button>
@@ -162,7 +162,7 @@ export default function Topbar({ onOpenMobileMenu }) {
                       Reunión COPASST programada
                     </p>
                   </div>
-                  <p className="text-[11px] text-slate-600 pl-4 mt-0.5">
+                  <p className="text-xs text-slate-600 pl-4 mt-0.5">
                     Comité ordinario mensual (09:00 AM - 11:00 AM).
                   </p>
                 </button>
@@ -195,7 +195,7 @@ export default function Topbar({ onOpenMobileMenu }) {
             <span className="text-xs font-bold text-slate-900 group-hover:text-brand-800 transition-colors">
               {currentUser.shortName}
             </span>
-            <span className="text-[10px] text-slate-500 font-medium">Ver Perfil</span>
+            <span className="text-xs text-slate-500 font-medium">Ver Perfil</span>
           </div>
         </button>
       </div>

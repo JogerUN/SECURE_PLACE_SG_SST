@@ -76,10 +76,10 @@ export default function ReunionesPage() {
           <div key={r.id} className="m3-surface p-5 flex flex-col justify-between gap-3">
             <div>
               <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="badge-status bg-brand-100 text-brand-900 text-[10px] font-bold">
+                <span className="badge-status bg-brand-100 text-brand-900 text-xs font-bold">
                   {r.tipo}
                 </span>
-                <span className="badge-status bg-emerald-100 text-emerald-900 text-[10px] font-bold">
+                <span className="badge-status bg-emerald-100 text-emerald-900 text-xs font-bold">
                   {r.estado}
                 </span>
               </div>

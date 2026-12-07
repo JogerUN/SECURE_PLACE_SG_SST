@@ -29,7 +29,7 @@ export default function EmployeePdfPreviewModal() {
               <h3 id="modal-pdf-preview-title" className="text-sm font-bold text-slate-900">
                 Vista Previa — Ficha Técnica SG-SST (Solo Lectura)
               </h3>
-              <p className="text-[11px] text-slate-500">
+              <p className="text-xs text-slate-500">
                 Visualización protegida conforme a Ley 1581 de 2012 (Descarga deshabilitada)
               </p>
             </div>
@@ -49,9 +49,9 @@ export default function EmployeePdfPreviewModal() {
           <div className="border-b-2 border-slate-800 pb-3 flex items-center justify-between">
             <div>
               <p className="font-extrabold text-sm text-slate-900 uppercase">SecurePlace SG-SST</p>
-              <p className="text-[11px] text-slate-600">Ficha Sociodemográfica y Ocupacional del Trabajador</p>
+              <p className="text-xs text-slate-600">Ficha Sociodemográfica y Ocupacional del Trabajador</p>
             </div>
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-bold">
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">
               <ShieldCheck className="w-3.5 h-3.5" />
               Solo Lectura
             </span>
@@ -59,25 +59,25 @@ export default function EmployeePdfPreviewModal() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-white p-4 rounded-lg border border-slate-200">
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Nombre Completo</span>
+              <span className="text-xs uppercase font-bold text-slate-400 block">Nombre Completo</span>
               <span className="font-bold text-slate-900">{emp.name || emp.fullName}</span>
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Cédula</span>
+              <span className="text-xs uppercase font-bold text-slate-400 block">Cédula</span>
               <span className="font-bold text-slate-900">{emp.cc || emp.cedula}</span>
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Cargo / Área</span>
+              <span className="text-xs uppercase font-bold text-slate-400 block">Cargo / Área</span>
               <span className="font-semibold text-slate-800">{emp.cargo} {emp.area ? `• ${emp.area}` : ''}</span>
             </div>
             <div>
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">Afiliación ARL</span>
+              <span className="text-xs uppercase font-bold text-slate-400 block">Afiliación ARL</span>
               <span className="font-semibold text-slate-800">{emp.arl_info || `${emp.arl || 'Seguros SURA'} • ${emp.claseRiesgo || 'Clase IV'}`}</span>
             </div>
           </div>
 
           <div className="bg-white p-4 rounded-lg border border-slate-200 space-y-2">
-            <h4 className="font-bold text-brand-800 uppercase text-[11px]">Salud Ocupacional &amp; Alergias</h4>
+            <h4 className="font-bold text-brand-800 uppercase text-xs">Salud Ocupacional &amp; Alergias</h4>
             <p><strong>Examen Periódico:</strong> {emp.examenPeriodico || emp.datos_salud?.examenPeriodico || 'Vigente'}</p>
             <p><strong>Concepto de Aptitud:</strong> {emp.conceptoAptitud || emp.datos_salud?.conceptoAptitud || 'Apto sin restricciones'}</p>
             <p><strong>Recomendaciones:</strong> {emp.recomendaciones || emp.datos_salud?.recomendaciones}</p>

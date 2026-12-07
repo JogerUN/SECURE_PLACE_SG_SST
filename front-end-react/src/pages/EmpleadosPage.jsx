@@ -58,7 +58,7 @@ export default function EmpleadosPage() {
         <div className="lg:col-span-5 bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden flex flex-col max-h-[680px]">
           <div className="p-3.5 border-b border-slate-200 bg-slate-50 flex justify-between items-center">
             <span className="text-xs font-bold uppercase tracking-wider text-slate-600">Lista del Personal</span>
-            <span className="text-[11px] text-slate-500">Selecciona para ver ficha</span>
+            <span className="text-xs text-slate-500">Selecciona para ver ficha</span>
           </div>
           <div className="flex-1 overflow-y-auto divide-y divide-slate-100">
             {filtered.length === 0 ? (
@@ -84,12 +84,12 @@ export default function EmpleadosPage() {
                       </div>
                       <div>
                         <p className="text-xs font-bold text-slate-900">{emp.name}</p>
-                        <p className="text-[11px] text-slate-600 font-medium">
+                        <p className="text-xs text-slate-600 font-medium">
                           {emp.cargo} • {emp.area}
                         </p>
                       </div>
                     </div>
-                    <span className="badge-status bg-emerald-100 text-emerald-900 text-[10px] font-bold">
+                    <span className="badge-status bg-emerald-100 text-emerald-900 text-xs font-bold">
                       {emp.estado}
                     </span>
                   </button>

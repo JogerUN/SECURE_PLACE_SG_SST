@@ -288,7 +288,7 @@ export default function DashboardPage() {
                         >
                           {day}
                         </span>
-                        {isToday && <span className="text-[9px] font-bold text-brand-800 uppercase">Hoy</span>}
+                        {isToday && <span className="text-xs font-bold text-brand-800 uppercase">Hoy</span>}
                       </div>
 
                       {evt && (
@@ -298,11 +298,11 @@ export default function DashboardPage() {
                           title={`${evt.title}${evt.horaInicio ? ` (${evt.horaInicio} - ${evt.horaFin})` : ''}`}
                           className={`mt-1 p-1.5 rounded-lg ${badgeColor} text-left w-full hover:opacity-95 shadow-xs transition-opacity`}
                         >
-                          <div className="text-[10px] font-bold truncate">{evt.title}</div>
+                          <div className="text-xs font-bold truncate">{evt.title}</div>
                           {/* p03: Show start/end times for COPASST & Capacitaciones; NOT for extintores */}
                           {evt.horaInicio && evt.horaFin && (
-                            <div className="text-[9px] opacity-90 flex items-center gap-0.5 mt-0.5 font-semibold">
-                              <Clock className="w-2.5 h-2.5 flex-shrink-0" />
+                            <div className="text-xs opacity-90 flex items-center gap-1 mt-0.5 font-semibold">
+                              <Clock className="w-3 h-3 flex-shrink-0" />
                               <span className="truncate">{evt.horaInicio} - {evt.horaFin}</span>
                             </div>
                           )}
@@ -320,12 +320,12 @@ export default function DashboardPage() {
         <div className="xl:col-span-4 bg-white rounded-xl border border-slate-200 shadow-xs p-5 flex flex-col">
           <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200">
             <div>
-              <h3 className="text-sm font-bold text-slate-900">Compromisos &amp; Tareas de Actas</h3>
-              <p className="text-[11px] text-slate-500">
+              <h3 className="text-base font-bold text-slate-900">Compromisos &amp; Tareas de Actas</h3>
+              <p className="text-xs sm:text-sm text-slate-500">
                 Generadas automáticamente al crear o editar actas
               </p>
             </div>
-            <span className="badge-status bg-amber-100 text-amber-900 font-bold text-[10px]">
+            <span className="badge-status bg-amber-100 text-amber-900 font-bold text-xs">
               {pendingTasks.length} Por hacer
             </span>
           </div>
@@ -333,11 +333,11 @@ export default function DashboardPage() {
           <div className="space-y-4 flex-1 overflow-y-auto max-h-[500px] pr-1">
             {/* Por hacer */}
             <div>
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-rose-800 mb-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-rose-800 mb-2">
                 Pendientes por hacer ({pendingTasks.length})
               </h4>
               {pendingTasks.length === 0 ? (
-                <p className="text-xs text-slate-500 italic p-2 bg-slate-50 rounded-lg">
+                <p className="text-sm text-slate-500 italic p-2 bg-slate-50 rounded-lg">
                   ¡Todas las tareas pactadas en actas están completadas!
                 </p>
               ) : (
@@ -352,8 +352,8 @@ export default function DashboardPage() {
                     >
                       <Square className="w-4 h-4 text-amber-700 flex-shrink-0 mt-0.5" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-slate-900 leading-snug">{t.title}</p>
-                        <p className="text-[10px] text-slate-600 mt-1">
+                        <p className="text-sm font-bold text-slate-900 leading-snug">{t.title}</p>
+                        <p className="text-xs text-slate-600 mt-1">
                           Acta #{t.actaNumber} • {t.responsable} • Plazo: {t.plazo}
                         </p>
                       </div>
@@ -365,7 +365,7 @@ export default function DashboardPage() {
 
             {/* Ya hechas */}
             <div className="pt-2 border-t border-slate-100">
-              <h4 className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-2">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
                 Completadas ({completedTasks.length})
               </h4>
               <div className="space-y-2">
@@ -379,10 +379,10 @@ export default function DashboardPage() {
                   >
                     <CheckSquare className="w-4 h-4 text-emerald-700 flex-shrink-0 mt-0.5" />
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-slate-600 line-through leading-snug">
+                      <p className="text-sm font-semibold text-slate-600 line-through leading-snug">
                         {t.title}
                       </p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">
+                      <p className="text-xs text-slate-500 mt-0.5">
                         Acta #{t.actaNumber} • {t.responsable}
                       </p>
                     </div>
@@ -412,13 +412,13 @@ export default function DashboardPage() {
               <X className="w-4 h-4" />
             </button>
 
-            <span className="badge-status bg-brand-100 text-brand-900 text-[10px] font-bold mb-2">
+            <span className="badge-status bg-brand-100 text-brand-900 text-xs font-bold mb-2">
               {selectedEvent.label}
             </span>
             <h3 id="modal-event-title" className="text-base font-bold text-slate-900 pr-8">
               {selectedEvent.title}
             </h3>
-            <p className="text-xs text-slate-600 mt-1">
+            <p className="text-sm text-slate-600 mt-1">
               Fecha: {selectedEvent.day} de {MONTH_NAMES[month]} de {year}
               {selectedEvent.horaInicio && selectedEvent.horaFin && (
                 <span className="block font-bold text-brand-800 mt-1">
@@ -426,18 +426,18 @@ export default function DashboardPage() {
                 </span>
               )}
             </p>
-            <p className="text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 mt-3">
+            <p className="text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200 mt-3">
               {selectedEvent.descripcion}
             </p>
 
             {selectedEvent.confirmacionObligatoria ? (
               <form onSubmit={handleConfirmSubmit} className="mt-4 pt-4 border-t border-slate-200 space-y-3 text-xs">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-slate-900 uppercase text-[11px]">
+                  <h4 className="font-bold text-slate-900 uppercase text-xs">
                     Confirmación Obligatoria de Asistencia
                   </h4>
                   {eventConfirmations[selectedEvent.id] && (
-                    <span className="badge-status bg-emerald-100 text-emerald-900 text-[10px]">
+                    <span className="badge-status bg-emerald-100 text-emerald-900 text-xs">
                       Registrado
                     </span>
                   )}
@@ -549,7 +549,7 @@ export default function DashboardPage() {
               </form>
             ) : (
               <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between">
-                <span className="text-[11px] text-slate-500">Evento informativo (no requiere confirmación)</span>
+                <span className="text-xs text-slate-500">Evento informativo (no requiere confirmación)</span>
                 <button
                   type="button"
                   onClick={() => setSelectedEvent(null)}

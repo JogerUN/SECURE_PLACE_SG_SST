@@ -78,7 +78,7 @@ export default function AuthModal() {
           <p>
             <strong className="text-slate-900">Validación de Rol (RBAC):</strong> Se verificará el perfil autorizado en la base de datos.
           </p>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-xs text-slate-500">
             Prueba: <strong>admin@empresa.com</strong> (admin123) • <strong>copasst@empresa.com</strong> (copasst123) • <strong>maria.gomez@empresa.com</strong> (emp123)
           </p>
         </div>

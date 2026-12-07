@@ -32,7 +32,7 @@ export default function TimePickerControl({ label, value, onChange, id }) {
           <Clock className="w-4 h-4 text-brand-700" />
           {value || 'Seleccionar hora'}
         </span>
-        <span className="text-[10px] text-brand-700 font-semibold">Cambiar</span>
+        <span className="text-xs text-brand-700 font-semibold">Cambiar</span>
       </button>
 
       {open && (
@@ -58,7 +58,7 @@ export default function TimePickerControl({ label, value, onChange, id }) {
               </button>
             </div>
 
-            <p className="text-[11px] text-slate-600 mb-3">
+            <p className="text-xs text-slate-600 mb-3">
               Seleccione la hora o ajuste manualmente el horario exacto:
             </p>
 
@@ -74,7 +74,7 @@ export default function TimePickerControl({ label, value, onChange, id }) {
                       onChange(hr);
                       setOpen(false);
                     }}
-                    className={`py-2 px-1 rounded-xl text-[11px] font-bold transition-all ${
+                    className={`py-2 px-1 rounded-xl text-xs font-bold transition-all ${
                       active
                         ? 'bg-brand-700 text-white shadow-sm ring-2 ring-brand-700/30'
                         : 'bg-slate-100 text-slate-800 hover:bg-brand-50 hover:text-brand-800'

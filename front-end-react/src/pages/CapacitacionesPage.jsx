@@ -83,7 +83,7 @@ export default function CapacitacionesPage() {
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
-                      className={`badge-status text-[10px] font-bold ${
+                      className={`badge-status text-xs font-bold ${
                         isCanceled
                           ? 'bg-rose-100 text-rose-900'
                           : isDone
@@ -93,7 +93,7 @@ export default function CapacitacionesPage() {
                     >
                       {cap.status}
                     </span>
-                    <span className="text-[11px] font-mono text-slate-500">{cap.id}</span>
+                    <span className="text-xs font-mono text-slate-500">{cap.id}</span>
                   </div>
 
                   <h3 className={`text-sm font-bold text-slate-900 ${isCanceled ? 'line-through' : ''}`}>
@@ -115,7 +115,7 @@ export default function CapacitacionesPage() {
                       {cap.asistieron}/{cap.total} inscritos
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-500">Facilitador: {cap.facilitador}</p>
+                  <p className="text-xs text-slate-500">Facilitador: {cap.facilitador}</p>
                 </div>
               </div>
             );
@@ -135,13 +135,13 @@ export default function CapacitacionesPage() {
                   className="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-brand-800">{cap.date}</span>
-                    <span className="text-[10px] font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
+                    <span className="text-xs font-bold text-brand-800">{cap.date}</span>
+                    <span className="text-xs font-bold text-slate-900 bg-white px-2 py-0.5 rounded border border-slate-200">
                       {cap.horaInicio} - {cap.horaFin}
                     </span>
                   </div>
                   <h5 className="text-xs font-bold text-slate-900">{cap.title}</h5>
-                  <p className="text-[11px] text-slate-600">{cap.facilitador}</p>
+                  <p className="text-xs text-slate-600">{cap.facilitador}</p>
                 </div>
               ))}
             </div>
@@ -248,7 +248,7 @@ export default function CapacitacionesPage() {
                   <div key={c.id} className="p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2">
                     <div className="text-xs">
                       <p className="font-bold text-slate-900">{c.title}</p>
-                      <p className="text-[11px] text-slate-500">{c.date} • {c.horaInicio} - {c.horaFin}</p>
+                      <p className="text-xs text-slate-500">{c.date} • {c.horaInicio} - {c.horaFin}</p>
                     </div>
                     <button
                       type="button"

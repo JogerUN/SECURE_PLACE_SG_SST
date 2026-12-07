@@ -135,11 +135,11 @@ export default function ActasPage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-bold text-slate-900">{acta.listTitle}</span>
-                      <span className={`badge-status ${badgeColor} text-[10px] flex-shrink-0`}>
+                      <span className={`badge-status ${badgeColor} text-xs flex-shrink-0`}>
                         {acta.status}
                       </span>
                     </div>
-                    <p className="text-[11px] text-slate-600 mt-1">{acta.subLabel}</p>
+                    <p className="text-xs text-slate-600 mt-1">{acta.subLabel}</p>
                   </button>
                 );
               })}
@@ -162,7 +162,7 @@ export default function ActasPage() {
                     Visor FT-SST-014
                   </span>
                   <span
-                    className={`badge-status text-[10px] font-bold ${
+                    className={`badge-status text-xs font-bold ${
                       activeActa.status === 'Aprobada'
                         ? 'bg-emerald-100 text-emerald-900'
                         : activeActa.status === 'En proceso'
@@ -205,20 +205,20 @@ export default function ActasPage() {
 
               {/* Official Format Document */}
               <div className="text-xs text-slate-800 bg-white rounded-lg border border-slate-300 max-h-[540px] overflow-y-auto shadow-inner">
-                <table className="w-full border-collapse border-b border-slate-400 text-center text-[11px]">
+                <table className="w-full border-collapse border-b border-slate-400 text-center text-xs">
                   <tbody>
                     <tr>
                       <td className="w-1/4 p-2 border-r border-slate-400 font-bold bg-slate-50 text-slate-900">
                         SECURE PLACE
-                        <span className="block text-[9px] text-slate-600 font-medium">SISTEMA DE GESTIÓN SST</span>
+                        <span className="block text-xs text-slate-600 font-medium">SISTEMA DE GESTIÓN SST</span>
                       </td>
                       <td className="w-2/4 p-2 border-r border-slate-400 font-bold text-slate-900 text-xs">
                         SISTEMA DE GESTIÓN DE LA SEGURIDAD Y SALUD EN EL TRABAJO
-                        <span className="block text-[10px] text-slate-700 font-semibold uppercase">
+                        <span className="block text-xs text-slate-700 font-semibold uppercase">
                           Formato Acta de Reunión del COPASST
                         </span>
                       </td>
-                      <td className="w-1/4 p-1.5 text-[10px] text-left bg-slate-50 text-slate-700">
+                      <td className="w-1/4 p-1.5 text-xs text-left bg-slate-50 text-slate-700">
                         <div><strong>FORMATO:</strong> {activeActa.formCode}</div>
                         <div><strong>VERSIÓN:</strong> {activeActa.version}</div>
                         <div><strong>EMISIÓN:</strong> 12/04/2021</div>
@@ -232,7 +232,7 @@ export default function ActasPage() {
                     {activeActa.title}
                   </h4>
 
-                  <table className="w-full border-collapse border border-slate-300 text-[11px]">
+                  <table className="w-full border-collapse border border-slate-300 text-xs">
                     <tbody>
                       <tr className="border-b border-slate-300 bg-slate-50">
                         <td className="p-1.5 border-r border-slate-300 w-1/2">
@@ -259,7 +259,7 @@ export default function ActasPage() {
                     </tbody>
                   </table>
 
-                  <table className="w-full border-collapse border border-slate-300 text-[10px]">
+                  <table className="w-full border-collapse border border-slate-300 text-xs">
                     <thead>
                       <tr className="bg-slate-100 text-slate-900 font-bold border-b border-slate-300 uppercase">
                         <th className="p-1.5 border-r border-slate-300 text-left w-2/5">Agenda</th>
@@ -276,35 +276,35 @@ export default function ActasPage() {
                     </tbody>
                   </table>
 
-                  <div className="border border-slate-300 rounded p-2.5 bg-slate-50/50 space-y-2 text-[11px]">
+                  <div className="border border-slate-300 rounded p-2.5 bg-slate-50/50 space-y-2 text-xs">
                     <div>
-                      <strong className="uppercase text-[10px] block">1. Asistencia y Quórum:</strong>
+                      <strong className="uppercase text-xs block">1. Asistencia y Quórum:</strong>
                       <p className="pl-2 text-slate-700">{activeActa.desarrolloAsistencia}</p>
                     </div>
                     <div>
-                      <strong className="uppercase text-[10px] block">2. Revisión Acta Anterior:</strong>
+                      <strong className="uppercase text-xs block">2. Revisión Acta Anterior:</strong>
                       <p className="pl-2 text-slate-700">{activeActa.desarrolloActaAnterior}</p>
                     </div>
                     <div>
-                      <strong className="uppercase text-[10px] block">3. Temas Tratados (Documentos Independientes):</strong>
+                      <strong className="uppercase text-xs block">3. Temas Tratados (Documentos Independientes):</strong>
                       <p className="pl-2 text-slate-700 whitespace-pre-line">{activeActa.desarrolloTemas}</p>
                     </div>
                     <div>
-                      <strong className="uppercase text-[10px] block">4. Compromisos y Tareas Pactadas:</strong>
+                      <strong className="uppercase text-xs block">4. Compromisos y Tareas Pactadas:</strong>
                       <p className="pl-2 text-slate-800 font-medium whitespace-pre-line">{activeActa.desarrolloCompromisos}</p>
                     </div>
                   </div>
 
                   {/* Firmas */}
                   <div>
-                    <h5 className="font-bold uppercase text-[10px] mb-1">Registro de Firmas</h5>
-                    <table className="w-full border-collapse border border-slate-400 text-[10px]">
+                    <h5 className="font-bold uppercase text-xs mb-1">Registro de Firmas</h5>
+                    <table className="w-full border-collapse border border-slate-400 text-xs">
                       <tbody>
                         {activeActa.firmas.map((f, idx) => (
                           <tr key={idx} className="border-b border-slate-300">
                             <td className="p-1.5 border-r border-slate-300">{f.nombre}</td>
                             <td
-                              className={`p-1.5 font-mono font-bold text-[9px] ${
+                              className={`p-1.5 font-mono font-bold text-xs ${
                                 f.estado.includes('FIRMADO') ? 'text-emerald-800' : 'text-amber-800'
                               }`}
                             >
@@ -319,12 +319,12 @@ export default function ActasPage() {
                   {/* p03: Sugerencias de corrección registradas */}
                   {activeActa.sugerencias?.length > 0 && (
                     <div className="border border-amber-300 bg-amber-50/70 rounded-lg p-2.5 space-y-1.5">
-                      <h5 className="font-bold text-[10px] uppercase text-amber-900">
+                      <h5 className="font-bold text-xs uppercase text-amber-900">
                         Sugerencias de Corrección ({activeActa.sugerencias.length})
                       </h5>
                       {activeActa.sugerencias.map((s) => (
-                        <div key={s.id} className="bg-white p-2 rounded border border-amber-200 text-[11px]">
-                          <div className="flex justify-between text-[10px] text-slate-500 font-semibold">
+                        <div key={s.id} className="bg-white p-2 rounded border border-amber-200 text-xs">
+                          <div className="flex justify-between text-xs text-slate-500 font-semibold">
                             <span>{s.autor}</span>
                             <span>{s.fecha}</span>
                           </div>
@@ -339,7 +339,7 @@ export default function ActasPage() {
 
             {/* Footer: p07 - Only Admin can download/print; COPASST member is read-only */}
             <div className="pt-3 mt-3 border-t border-slate-200 flex flex-wrap justify-between items-center gap-2">
-              <span className="text-[11px] text-slate-500 font-mono">
+              <span className="text-xs text-slate-500 font-mono">
                 {isAdmin
                   ? 'Formato FT-SST-014 • Descarga habilitada para Administrador'
                   : 'Vista de Miembro COPASST — Descarga e impresión restringidas a Administradores'}
@@ -386,7 +386,7 @@ export default function ActasPage() {
                   <UploadCloud className="w-6 h-6" />
                 </div>
                 <p className="text-xs font-semibold text-slate-700">Subir Audio o Script</p>
-                <p className="text-[11px] text-slate-500 mt-1">MP3, WAV, M4A, TXT o DOCX</p>
+                <p className="text-xs text-slate-500 mt-1">MP3, WAV, M4A, TXT o DOCX</p>
                 <input
                   type="file"
                   accept=".mp3,.wav,.m4a,.txt,.docx"

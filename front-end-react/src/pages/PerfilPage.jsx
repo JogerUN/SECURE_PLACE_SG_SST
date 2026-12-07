@@ -117,15 +117,15 @@ export default function PerfilPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-xs text-slate-600 border-t border-slate-100">
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Correo Corporativo</span>
+                <span className="text-slate-400 block text-xs uppercase font-bold">Correo Corporativo</span>
                 <span className="font-bold text-slate-800">{currentUser.correo}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">Cédula de Ciudadanía</span>
+                <span className="text-slate-400 block text-xs uppercase font-bold">Cédula de Ciudadanía</span>
                 <span className="font-bold text-slate-800">{currentUser.cedula}</span>
               </div>
               <div>
-                <span className="text-slate-400 block text-[10px] uppercase font-bold">ID Empleado DB</span>
+                <span className="text-slate-400 block text-xs uppercase font-bold">ID Empleado DB</span>
                 <span className="font-mono font-bold text-brand-800">EMP-00{currentUser.id_empleado}</span>
               </div>
             </div>
@@ -146,19 +146,19 @@ export default function PerfilPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Edad &amp; Género</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Edad &amp; Género</span>
                 <span className="font-bold text-slate-800">{socio.edad} años / {socio.genero}</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Nivel de Escolaridad</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Nivel de Escolaridad</span>
                 <span className="font-bold text-slate-800">{socio.escolaridad}</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Estrato &amp; Estado Civil</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Estrato &amp; Estado Civil</span>
                 <span className="font-bold text-slate-800">{socio.estratoCivil}</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Contacto de Emergencia</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Contacto de Emergencia</span>
                 <span className="font-bold text-slate-800">{socio.emergencia}</span>
               </div>
             </div>
@@ -174,15 +174,15 @@ export default function PerfilPage() {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Tipo de Contrato</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Tipo de Contrato</span>
                 <span className="font-bold text-slate-800">{contratoParts[0]?.trim() || 'Término Indefinido'}</span>
               </div>
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Modalidad de Trabajo</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Modalidad de Trabajo</span>
                 <span className="font-bold text-slate-800">{contratoParts[1]?.trim() || 'Presencial'}</span>
               </div>
               <div className="sm:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Entidad ARL Afiliada</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Entidad ARL Afiliada</span>
                 <span className="font-bold text-slate-800">{currentUser.arl_info}</span>
               </div>
             </div>
@@ -201,22 +201,22 @@ export default function PerfilPage() {
               <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-50/60 border border-emerald-200 gap-2">
                 <div>
                   <span className="font-bold text-emerald-950 block">Examen Médico Periódico Ocupacional</span>
-                  <span className="text-[11px] text-emerald-800">{salud.examenPeriodico}</span>
+                  <span className="text-xs text-emerald-800">{salud.examenPeriodico}</span>
                 </div>
-                <span className="badge-status bg-emerald-200/80 text-emerald-950 font-bold text-[10px] flex-shrink-0">
+                <span className="badge-status bg-emerald-200/80 text-emerald-950 font-bold text-xs flex-shrink-0">
                   {salud.conceptoAptitud}
                 </span>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <span className="text-slate-500 block text-[10px] uppercase font-bold">Recomendaciones Ergonómicas / Laborales</span>
+                <span className="text-slate-500 block text-xs uppercase font-bold">Recomendaciones Ergonómicas / Laborales</span>
                 <p className="font-medium text-slate-800 mt-0.5">{salud.recomendaciones}</p>
               </div>
 
               {/* p02: Editable Antecedentes Médicos & Alergias Relevantes */}
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
                 <div className="flex items-center justify-between mb-1.5">
-                  <span className="text-slate-700 text-[10px] uppercase font-bold">
+                  <span className="text-slate-700 text-xs uppercase font-bold">
                     Antecedentes Médicos &amp; Alergias Relevantes
                   </span>
                   {!editingAllergies && (
@@ -226,7 +226,7 @@ export default function PerfilPage() {
                         setAllergiesDraft(salud.alergias || '');
                         setEditingAllergies(true);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-[11px] font-bold transition-colors"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold transition-colors"
                     >
                       <Pencil className="w-3 h-3" />
                       Editar Alergias
@@ -310,7 +310,7 @@ export default function PerfilPage() {
                 className="w-full py-2 px-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold flex items-center justify-between transition-colors"
               >
                 <span>Alternar Rol con Verificación</span>
-                <span className="text-[10px] text-brand-800">RBAC Activo &rarr;</span>
+                <span className="text-xs text-brand-800">RBAC Activo &rarr;</span>
               </button>
               <button
                 type="button"

@@ -92,23 +92,23 @@ export default function AutorreportePage() {
         <div className="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
           <div className="p-2.5 rounded-lg bg-blue-50 border border-blue-200">
             <span className="badge-status bg-blue-100 text-blue-800 mb-1">Abierto / Radicado</span>
-            <p className="text-[11px] text-blue-900 mt-1">Reporte nuevo recién ingresado.</p>
+            <p className="text-xs text-blue-900 mt-1">Reporte nuevo recién ingresado.</p>
           </div>
           <div className="p-2.5 rounded-lg bg-amber-50 border border-amber-200">
             <span className="badge-status bg-amber-100 text-amber-800 mb-1">En revisión</span>
-            <p className="text-[11px] text-amber-900 mt-1">El área SST inspecciona el caso.</p>
+            <p className="text-xs text-amber-900 mt-1">El área SST inspecciona el caso.</p>
           </div>
           <div className="p-2.5 rounded-lg bg-purple-50 border border-purple-200">
             <span className="badge-status bg-purple-100 text-purple-800 mb-1">En plan de acción</span>
-            <p className="text-[11px] text-purple-900 mt-1">Se ejecutan medidas correctivas.</p>
+            <p className="text-xs text-purple-900 mt-1">Se ejecutan medidas correctivas.</p>
           </div>
           <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
             <span className="badge-status bg-emerald-100 text-emerald-800 mb-1">Cerrado / Resuelto</span>
-            <p className="text-[11px] text-emerald-900 mt-1">Riesgo controlado o gestionado.</p>
+            <p className="text-xs text-emerald-900 mt-1">Riesgo controlado o gestionado.</p>
           </div>
           <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200">
             <span className="badge-status bg-rose-100 text-rose-800 mb-1">Aprobado / Rechazado</span>
-            <p className="text-[11px] text-rose-900 mt-1">Exclusivo incapacidades.</p>
+            <p className="text-xs text-rose-900 mt-1">Exclusivo incapacidades.</p>
           </div>
         </div>
       </div>
@@ -137,7 +137,7 @@ export default function AutorreportePage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase font-bold text-slate-600">
+              <tr className="bg-slate-50 border-b border-slate-200 text-xs uppercase font-bold text-slate-600">
                 <th className="p-3">Radicado</th>
                 <th className="p-3">Trabajador</th>
                 <th className="p-3">Categoría</th>

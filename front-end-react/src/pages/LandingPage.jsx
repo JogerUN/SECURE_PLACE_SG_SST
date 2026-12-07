@@ -89,8 +89,8 @@ export default function LandingPage() {
               <ShieldCheck className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">Prevención Activa</h4>
-              <p className="text-[11px] text-slate-500 leading-snug">
+              <h4 className="text-sm font-bold text-slate-900">Prevención Activa</h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
                 Monitoreo continuo de peligros físicos, ergonómicos y psicosociales.
               </p>
             </div>
@@ -101,8 +101,8 @@ export default function LandingPage() {
               <FileText className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">COPASST Certificado</h4>
-              <p className="text-[11px] text-slate-500 leading-snug">
+              <h4 className="text-sm font-bold text-slate-900">COPASST Certificado</h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
                 Actas oficiales conforme al Formato FT-SST-014 con hash SHA-256.
               </p>
             </div>
@@ -113,8 +113,8 @@ export default function LandingPage() {
               <Zap className="w-4 h-4" />
             </div>
             <div>
-              <h4 className="text-xs font-bold text-slate-900">Respuesta Inmediata</h4>
-              <p className="text-[11px] text-slate-500 leading-snug">
+              <h4 className="text-sm font-bold text-slate-900">Respuesta Inmediata</h4>
+              <p className="text-xs sm:text-sm text-slate-600 leading-snug mt-0.5">
                 Notificación automática ante accidentes de trabajo o incapacidades EPS.
               </p>
             </div>
@@ -129,17 +129,17 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-teal-50 text-brand-800 flex items-center justify-center mb-4">
               <Users className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900 mb-1">Directorio de Empleados</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-base font-bold text-slate-900 mb-1.5">Directorio de Empleados</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
               Base de datos de trabajadores con afiliación ARL, exámenes médicos periódicos, recomendaciones de aptitud y batería psicosocial.
             </p>
           </div>
           <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-[11px] font-bold text-emerald-800">148 Afiliados Activos</span>
+            <span className="text-xs sm:text-sm font-bold text-emerald-800">148 Afiliados Activos</span>
             <button
               type="button"
               onClick={() => navigateToView(currentRole === 'admin' ? 'empleados' : 'perfil')}
-              className="text-xs font-bold text-brand-800 hover:text-brand-950"
+              className="text-xs sm:text-sm font-bold text-brand-800 hover:text-brand-950"
             >
               Explorar &rarr;
             </button>
@@ -151,17 +151,17 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-800 flex items-center justify-center mb-4">
               <BookOpen className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900 mb-1">Capacitaciones &amp; Brigadas</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-base font-bold text-slate-900 mb-1.5">Capacitaciones &amp; Brigadas</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
               Programación de charlas obligatorias, trabajo seguro en alturas, prevención contra fuego y brigada de primeros auxilios.
             </p>
           </div>
           <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-[11px] font-bold text-amber-800">4 Sesiones este Mes</span>
+            <span className="text-xs sm:text-sm font-bold text-amber-800">4 Sesiones este Mes</span>
             <button
               type="button"
               onClick={() => navigateToView(currentRole === 'admin' ? 'capacitaciones' : 'dashboard')}
-              className="text-xs font-bold text-brand-800 hover:text-brand-950"
+              className="text-xs sm:text-sm font-bold text-brand-800 hover:text-brand-950"
             >
               Ver Cronograma &rarr;
             </button>
@@ -173,17 +173,17 @@ export default function LandingPage() {
             <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-800 flex items-center justify-center mb-4">
               <ClipboardCheck className="w-5 h-5" />
             </div>
-            <h3 className="text-sm font-bold text-slate-900 mb-1">Autorreporte de Condiciones</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <h3 className="text-base font-bold text-slate-900 mb-1.5">Autorreporte de Condiciones</h3>
+            <p className="text-sm text-slate-600 leading-relaxed">
               Canal directo para radicar condiciones o actos inseguros e incapacidades médicas con trazabilidad legal y soporte documental.
             </p>
           </div>
           <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
-            <span className="text-[11px] font-bold text-rose-800">Canal Confidencial Activo</span>
+            <span className="text-xs sm:text-sm font-bold text-rose-800">Canal Confidencial Activo</span>
             <button
               type="button"
               onClick={() => navigateToView('autorreporte')}
-              className="text-xs font-bold text-brand-800 hover:text-brand-950"
+              className="text-xs sm:text-sm font-bold text-brand-800 hover:text-brand-950"
             >
               Consultar &rarr;
             </button>
@@ -201,16 +201,16 @@ export default function LandingPage() {
               </div>
               <span className="font-bold text-slate-900 text-sm">SecurePlace SG-SST</span>
             </div>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
+            <p className="text-xs sm:text-sm text-slate-500 leading-relaxed">
               Plataforma tecnológica para la administración del Sistema de Gestión de Seguridad y Salud en el Trabajo de empresas en Colombia.
             </p>
           </div>
 
           <div>
-            <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2">
+            <h4 className="font-bold text-slate-800 uppercase tracking-wider text-xs mb-2">
               Marco Normativo Legal
             </h4>
-            <ul className="space-y-1 text-[11px] text-slate-600">
+            <ul className="space-y-1 text-xs sm:text-sm text-slate-600">
               <li>• Decreto Único Reglamentario 1072 de 2015</li>
               <li>• Resolución 0312 de 2019 (Estándares Mínimos)</li>
               <li>• Circular 071 de 2020 MinTrabajo (Firmas Digitales)</li>
@@ -219,10 +219,10 @@ export default function LandingPage() {
           </div>
 
           <div>
-            <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2">
+            <h4 className="font-bold text-slate-800 uppercase tracking-wider text-xs mb-2">
               Líneas de Atención &amp; Emergencia
             </h4>
-            <div className="space-y-1 text-[11px] text-slate-600">
+            <div className="space-y-1 text-xs sm:text-sm text-slate-600">
               <p><strong>ARL SURA:</strong> 01 8000 511 414 / #888</p>
               <p><strong>Línea SST Interna:</strong> Ext. 104 - 105</p>
               <p><strong>Correo SST:</strong> sst@empresa.com</p>
@@ -231,10 +231,10 @@ export default function LandingPage() {
           </div>
 
           <div>
-            <h4 className="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2">
+            <h4 className="font-bold text-slate-800 uppercase tracking-wider text-xs mb-2">
               Seguridad &amp; Privacidad
             </h4>
-            <div className="space-y-1 text-[11px] text-slate-600">
+            <div className="space-y-1 text-xs sm:text-sm text-slate-600">
               <p>• Datos protegidos bajo Ley 1581 de 2012 (Habeas Data).</p>
               <p>• Cifrado de documentos y actas con SHA-256.</p>
               <p>• Acceso basado en roles RBAC.</p>
@@ -242,7 +242,7 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="border-t border-slate-200/60 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+        <div className="border-t border-slate-200/60 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <span>© 2025-2026 SecurePlace SG-SST. Desarrollado con Material Design 3 &amp; React.</span>
           <div className="flex items-center gap-4">
             <span>Versión 2.5.0</span>
