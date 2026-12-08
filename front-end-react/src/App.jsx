@@ -4,7 +4,6 @@ import Sidebar from './components/Sidebar';
 import Topbar from './components/Topbar';
 import AuthModal from './components/AuthModal';
 import EmployeePdfPreviewModal from './components/EmployeePdfPreviewModal';
-import AccessibilityWidget from './components/AccessibilityWidget';
 import ToastBanner from './components/ToastBanner';
 
 import LandingPage from './pages/LandingPage';
@@ -68,7 +67,6 @@ function AppShell() {
 
       <AuthModal />
       <EmployeePdfPreviewModal />
-      <AccessibilityWidget />
       <ToastBanner />
     </div>
   );

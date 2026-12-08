@@ -98,6 +98,13 @@ html.a11y-focus-visible *:focus-visible {
   box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.45) !important;
 }
 
+html.a11y-contrast-dark.a11y-focus-visible *:focus,
+html.a11y-contrast-dark.a11y-focus-visible *:focus-visible {
+  outline: 3.5px solid #00FFFF !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(0, 255, 255, 0.4) !important;
+}
+
 html.a11y-grayscale {
   filter: grayscale(100%) !important;
 }
@@ -233,6 +240,7 @@ html.a11y-contrast-dark .nav-item[aria-current="page"] * {
   color: #000000 !important;
 }
 
+html.a11y-contrast-dark [role="dialog"],
 html.a11y-contrast-dark [role="dialog"] > div {
   background-color: #000000 !important;
   border: 2px solid #FFFF00 !important;

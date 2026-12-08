@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
+import AccessibilityWidget from './AccessibilityWidget';
 
 const NAV_ADMIN = [
   { id: 'landing', label: 'Inicio (Portal)', icon: Home },
@@ -145,6 +146,14 @@ export default function Sidebar({ expanded, setExpanded, mobileOpen, setMobileOp
             );
           })}
         </nav>
+
+        {/* Sidebar Footer: Accessibility Widget */}
+        <div
+          id="sidebar-footer"
+          className="p-3 border-t border-slate-200/70 flex-shrink-0"
+        >
+          <AccessibilityWidget expanded={expanded} />
+        </div>
       </aside>
     </>
   );
