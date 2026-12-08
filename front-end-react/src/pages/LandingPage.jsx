@@ -43,8 +43,10 @@ export default function LandingPage() {
             Bienvenido a SecurePlace
           </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 leading-tight min-h-[4rem] sm:min-h-[5rem] flex items-center">
-            <span>{typedText}</span>
-            <span className="typewriter-caret" aria-hidden="true" />
+            <span>
+              {typedText}
+              <span className="typewriter-caret" aria-hidden="true" />
+            </span>
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mt-3 leading-relaxed">
             Espacio digital unificado para la gestión integral de la seguridad, salud ocupacional, registro de comités COPASST y autorreportes en tiempo real. Tu bienestar y prevención son nuestra máxima prioridad.
