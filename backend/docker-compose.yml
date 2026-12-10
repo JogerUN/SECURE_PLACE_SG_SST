@@ -1,0 +1,99 @@
+services:
+  database:
+    image: postgres:16-alpine
+    container_name: secure-place-database
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-secure_place}
+      POSTGRES_USER: ${POSTGRES_USER:-secure_place}
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_owner_password
+    secrets:
+      - postgres_owner_password
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro,Z
+    networks:
+      - secure-place-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  api:
+    build:
+      context: ./api
+    container_name: secure-place-api
+    restart: unless-stopped
+    environment:
+      CHECK_RUNTIME_ROLE: "true"
+      LOGIN_ACCOUNT_LIMIT: ${LOGIN_ACCOUNT_LIMIT:-8}
+      LOGIN_SOURCE_LIMIT: ${LOGIN_SOURCE_LIMIT:-80}
+      LOGIN_WINDOW_SECONDS: ${LOGIN_WINDOW_SECONDS:-300}
+      AUTH_JWT_ALGORITHM: ${AUTH_JWT_ALGORITHM:-HS256}
+      AUTH_ACCESS_TOKEN_EXPIRE_MINUTES: ${AUTH_ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      UPLOAD_DIR: /data/uploads
+      MAX_UPLOAD_BYTES: 10000000
+      WHISPER_MODEL_SIZE: ${WHISPER_MODEL_SIZE:-/opt/models/whisper}
+      WHISPER_MODEL_CACHE_DIR: ${WHISPER_MODEL_CACHE_DIR:-/tmp/secure-place-whisper}
+      LLM_ENDPOINT: ${LLM_ENDPOINT:-http://127.0.0.1:8080}
+      LLM_MODEL: ${LLM_MODEL:-mistral-7b-instruct}
+      LLM_TIMEOUT_SECONDS: ${LLM_TIMEOUT_SECONDS:-120}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-512}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-0}
+      LLM_MAX_INPUT_CHARS: ${LLM_MAX_INPUT_CHARS:-24000}
+    ports:
+      - "127.0.0.1:${AUTH_PORT:-8000}:8000"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,mode=1777
+    secrets:
+      - secure_place_data_keys
+      - AUTH_JWT_SECRET
+      - AUTH_DATABASE_URL
+    depends_on:
+      database:
+        condition: service_healthy
+    networks:
+      - secure-place-network
+    volumes:
+      - secure_place_uploads:/data/uploads
+      - type: bind
+        source: ${LOCAL_MODEL_DIRECTORY:-./models}
+        target: /opt/models
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://localhost:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
+    external: true
+    name: backend_postgres_data
+  secure_place_uploads:
+
+networks:
+  secure-place-network:
+    name: secure-place-network
+    driver: bridge
+
+secrets:
+  secure_place_data_keys:
+    file: ${DATA_KEYRING_SOURCE:-./secrets/data-keys}
+  AUTH_JWT_SECRET:
+    file: ${JWT_SECRET_SOURCE:-./secrets/jwt}
+  AUTH_DATABASE_URL:
+    file: ${DATABASE_URL_SOURCE:-./secrets/runtime-database-url}
+  postgres_owner_password:
+    file: ${POSTGRES_OWNER_PASSWORD_SOURCE:-./secrets/postgres-owner-password}
